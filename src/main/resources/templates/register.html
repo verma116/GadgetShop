@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup - Gadget Shop</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+    <!-- Hero Section with Navbar and Signup Form -->
+    <header class="hero">
+        <nav class="navbar">
+            <div class="logo">GadgetShop</div>
+            <ul class="nav-links">
+                <li><a href="/index">Home</a></li>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/cart">Cart</a></li>
+                <li><a href="/login">Login</a></li>
+                <li><a href="/register" class="active">Signup</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        </nav>
+
+        <!-- Signup Form in Hero Section -->
+        <div class="signup-container">
+            <h2>Signup</h2>
+            <form id="registerForm" >
+                <input id="username" type="text" name="name" placeholder="Full Name" required><br>
+                <input id="email" type="email" name="email" placeholder="Email" required><br>
+                <input id="password" type="password" name="password" placeholder="Password" required><br>
+                
+                <button type="submit">Signup</button>
+            </form>
+            <a href="/login">Already have an account? Login</a>
+        </div>
+    </header>
+
+    <script>
+		
+		
+		document.getElementById("registerForm").addEventListener("submit", function(event) {
+		    event.preventDefault(); // Prevent traditional form submission
+
+		    let userData = {
+		        name: document.getElementById("username").value,
+		        email: document.getElementById("email").value,
+		        password: document.getElementById("password").value
+		    };
+
+		    fetch("http://localhost:8089/api/register", {
+		        method: "POST",
+		        headers: {
+		            "Content-Type": "application/json"
+		        },
+		        body: JSON.stringify(userData)
+		    })
+		    .then(response => response.text())
+			.then(data => {
+			        console.log("Response:", data); // Debugging response
+			        alert("Signup Successful!");
+			        window.location.href = "/login"; // Redirect to login page
+			    })
+		    .catch(error => console.error("Error:", error));
+		});
+		
+		
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>

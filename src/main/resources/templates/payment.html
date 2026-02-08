@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Gadget Shop</title>
+    <link rel="stylesheet" href="/css/payment.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Choose a Payment Method</h2>
+        
+        <div class="payment-options">
+            <label><input type="radio" name="payment" value="credit-card"> Credit/Debit Card</label><br>
+            <label><input type="radio" name="payment" value="paypal"> PayPal</label><br>
+            <label><input type="radio" name="payment" value="upi"> UPI</label><br>
+        </div>
+
+        <h3>Order Summary</h3>
+        <p>Product Name: <span id="productName"></span></p>
+        <p>Total Amount: $<span id="totalAmount"></span></p>
+        <label>Quantity: <input type="number" id="quantity" value="1" min="1"></label><br>
+
+        <button id="payNowButton">Pay Now</button>
+    </div>
+
+    <script>
+        // Retrieve product details from localStorage
+        let productData = JSON.parse(localStorage.getItem("selectedProduct"));
+        if (productData) {
+            document.getElementById("productName").innerText = productData.name;
+            document.getElementById("totalAmount").innerText = productData.price;
+        } else {
+            alert("No product selected. Redirecting to Product Page.");
+            window.location.href = "/products"; // Redirect if no product is found
+        }
+
+        document.getElementById("payNowButton").addEventListener("click", function(event) {
+            event.preventDefault();
+
+            let selectedPayment = document.querySelector('input[name="payment"]:checked');
+            if (!selectedPayment) {
+                alert("Please select a payment method");
+                return;
+            }
+
+			let orderDetails = {
+			    user_id: localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")) : 0, // Send 0 if no user is logged in
+			    product_name: document.getElementById("productName").innerText,
+			    price: parseFloat(document.getElementById("totalAmount").innerText),
+			    quantity: parseInt(document.getElementById("quantity").value),
+			    payment_method: selectedPayment.value
+			};
+
+            console.log("Sending order:", orderDetails); // Debugging Log
+
+            fetch("http://localhost:8089/api/orders", { 
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(orderDetails)
+            })
+            .then(response => response.json().then(data => ({ status: response.status, body: data }))) 
+            .then(result => {
+                if (result.status !== 200) {
+                    throw new Error(result.body.message || "Order submission failed");
+                }
+                alert("Order placed successfully!");
+                window.location.href = "/paymentsuccess";
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("Failed to place order: " + error.message);
+            });
+        });
+    </script>
+
+</body>
+</html>

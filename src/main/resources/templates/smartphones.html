@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smartphones - Gadget Shop</title>
+    <link rel="stylesheet" href="/css/smartphones.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">GadgetShop</div>
+        <ul class="nav-links">
+            <li><a href="/index">Home</a></li>
+            <li><a href="/products" class="active">Products</a></li>
+            <li><a href="/cart">Cart</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Signup</a></li>
+        </ul>
+    </nav>
+
+    <!-- Smartphone Brands Section -->
+    <div class="container">
+		<!-- Back Arrow -->
+		<div class="back-arrow" onclick="goBack()">
+		    &#8592; Back
+		</div>
+
+        <h2>Choose Your Smartphone Brand</h2>
+        <div class="brand-list">
+            <div class="brand" onclick="viewModels('apple')">
+                <img src="/images/apple.webp" alt="Apple">
+                <p>Apple</p>
+            </div>
+            <div class="brand" onclick="viewModels('samsung')">
+                <img src="/images/samsung.webp" alt="Samsung">
+                <p>Samsung</p>
+            </div>
+            <div class="brand" onclick="viewModels('oneplus')">
+                <img src="/images/oneplus.webp" alt="OnePlus">
+                <p>OnePlus</p>
+            </div>
+            <div class="brand" onclick="viewModels('google')">
+                <img src="/images/google.webp" alt="Google">
+                <p>Google</p>
+            </div>
+            <div class="brand" onclick="viewModels('xiaomi')">
+                <img src="/images/mi.webp" alt="Xiaomi">
+                <p>Xiaomi</p>
+            </div>
+            <div class="brand" onclick="viewModels('oppo')">
+                <img src="/images/oppo.webp" alt="Oppo">
+                <p>Oppo</p>
+            </div>
+            <div class="brand" onclick="viewModels('vivo')">
+                <img src="/images/vivo.webp" alt="Vivo">
+                <p>Vivo</p>
+            </div>
+            <div class="brand" onclick="viewModels('realme')">
+                <img src="/images/realme.webp" alt="Realme">
+                <p>Realme</p>
+            </div>
+            <div class="brand" onclick="viewModels('asus')">
+                <img src="/images/asus.webp" alt="Asus">
+                <p>Asus</p>
+            </div>
+            <div class="brand" onclick="viewModels('motorola')">
+                <img src="/images/motorola.webp" alt="Motorola">
+                <p>Motorola</p>
+            </div>
+            <div class="brand" onclick="viewModels('sony')">
+                <img src="/images/sony.webp" alt="Sony">
+                <p>Sony</p>
+            </div>
+            <div class="brand" onclick="viewModels('nokia')">
+                <img src="/images/nokie.webp" alt="Nokia">
+                <p>Nokia</p>
+            </div>
+            <div class="brand" onclick="viewModels('honor')">
+                <img src="/images/honor.webp" alt="Honor">
+                <p>Honor</p>
+            </div>
+            <div class="brand" onclick="viewModels('infinix')">
+                <img src="/images/smartphone.webp" alt="Infinix">
+                <p>Infinix</p>
+            </div>
+            <div class="brand" onclick="viewModels('tecno')">
+                <img src="/images/techno.webp" alt="Tecno">
+                <p>Tecno</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+		    function viewModels(brand) {
+		        window.location.href = "/models?brand=" + brand;
+		    }
+
+		    function goBack() {
+		        window.history.back(); // Go back to the previous page
+		    }
+    </script>
+
+    <!-- Footer 
+    <footer>
+        <p>&copy; 2025 GadgetShop. All Rights Reserved.</p>
+    </footer>-->
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop - Gadget Shop</title>
+    <link rel="stylesheet" href="/css/smartphones.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">GadgetShop</div>
+        <ul class="nav-links">
+            <li><a href="/index">Home</a></li>
+            <li><a href="/products" class="active">Products</a></li>
+            <li><a href="/cart">Cart</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Signup</a></li>
+        </ul>
+    </nav>
+
+    <!-- Smartphone Brands Section -->
+    <div class="container">
+		<!-- Back Arrow -->
+		<div class="back-arrow" onclick="goBack()">
+		    &#8592; Back
+		</div>
+
+        <h2>Choose Your laptop Brand</h2>
+        <div class="brand-list">
+            <div class="brand" onclick="viewModels('HP')">
+                <img src="/images/hp.webp" alt="HP">
+                <p>HP</p>
+            </div>
+            <div class="brand" onclick="viewModels('Dell')">
+                <img src="/images/dell.webp" alt="Dell">
+                <p>Dell</p>
+            </div>
+            <div class="brand" onclick="viewModels('Asus')">
+                <img src="/images/asuslaptop.webp" alt="Asus">
+                <p>Asus</p>
+            </div>
+            <div class="brand" onclick="viewModels('Mac')">
+                <img src="/images/mac.webp" alt="Mac">
+                <p>Mac</p>
+            </div>
+            <div class="brand" onclick="viewModels('Acer')">
+                <img src="/images/acer.webp" alt="Acer">
+                <p>Acer</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+		    function viewModels(brand) {
+		        window.location.href = "/laptopmodel?brand=" + brand;
+		    }
+
+		    function goBack() {
+		        window.history.back(); // Go back to the previous page
+		    }
+    </script>
+
+    <!-- Footer 
+    <footer>
+        <p>&copy; 2025 GadgetShop. All Rights Reserved.</p>
+    </footer>-->
+
+</body>
+</html>

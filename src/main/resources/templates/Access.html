@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessories - Gadget Shop</title>
+    <link rel="stylesheet" href="/css/smartphones.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">GadgetShop</div>
+        <ul class="nav-links">
+            <li><a href="/index">Home</a></li>
+            <li><a href="/products" class="active">Products</a></li>
+            <li><a href="/cart">Cart</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Signup</a></li>
+        </ul>
+    </nav>
+
+    <!-- Accessories Section -->
+    <div class="container">
+        <!-- Back Arrow -->
+        <div class="back-arrow" onclick="goBack()">
+            &#8592; Back
+        </div>
+
+        <h2>Choose Your Accessory</h2>
+        <div class="brand-list">
+            <div class="brand" onclick="viewModels('headphones')">
+                <img src="/images/head.webp" alt="Headphones">
+                <p>Headphones</p>
+            </div>
+            <div class="brand" onclick="viewModels('keyboards')">
+                <img src="/images/key.webp" alt="Keyboards">
+                <p>Keyboards</p>
+            </div>
+            <div class="brand" onclick="viewModels('mice')">
+                <img src="/images/mic.webp" alt="Mice">
+                <p>Mice</p>
+            </div>
+            <div class="brand" onclick="viewModels('smartwatches')">
+                <img src="/images/mic.webp" alt="Smartwatches">
+                <p>Smartwatches</p>
+            </div>
+            <div class="brand" onclick="viewModels('speakers')">
+                <img src="/images/speaker.webp" alt="Speakers">
+                <p>Speakers</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function viewModels(brand) {
+            window.location.href = "/Accessmodel?brand=" + brand;
+        }
+
+        function goBack() {
+            window.history.back(); // Go back to the previous page
+        }
+    </script>
+
+</body>
+</html>

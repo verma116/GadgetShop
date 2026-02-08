@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Gadget Shop</title>
+    <link rel="stylesheet" href="/css/design.css">
+    <script defer src="products.js"></script>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">GadgetShop</div>
+        <ul class="nav-links">
+            <li><a href="/index">Home</a></li>
+            <li><a href="/products" class="active">Products</a></li>
+            <li><a href="/cart">Cart</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Signup</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-content">
+        
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search categories..." onkeyup="searchCategories()">
+        </div>
+
+        <!-- Product Categories -->
+        <div class="category-container" id="categoryList">
+            <div class="category" onclick="redirectTo('/smartphones')">
+                <img src="/images/smartphone.webp" alt="Mobile Phones">
+                <h3>Mobile Phones</h3>
+            </div>
+            <div class="category" onclick="redirectTo('/laptop')">
+                <img src="/images/laptop.webp" alt="Laptops">
+                <h3>Laptops</h3>
+            </div>
+            <div class="category" onclick="redirectTo('/Access')">
+                <img src="/images/access.webp" alt="Accessories">
+                <h3>Accessories</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer
+    <footer>
+        <p>&copy; 2025 GadgetShop. All Rights Reserved.</p>
+    </footer>-->
+
+    <script>
+        function redirectTo(page) {
+            window.location.href = page;
+        }
+
+        function searchCategories() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let categories = document.querySelectorAll(".category");
+
+            categories.forEach(category => {
+                let text = category.innerText.toLowerCase();
+                category.style.display = text.includes(input) ? "block" : "none";
+            });
+        }
+    </script>
+
+</body>
+</html>

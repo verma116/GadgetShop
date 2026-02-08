@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadget Shop - Home</title>
+	<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+
+    <!-- Hero Section with Navbar -->
+    <header class="hero">
+        <nav class="navbar">
+            <div class="logo">GadgetShop</div>
+            <ul class="nav-links">
+                <li><a href="/index" class="active">Home</a></li>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/cart">Cart</a></li>
+                <li><a href="/login">Login</a></li>
+                <li><a href="/register">Signup</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        </nav>
+        <div class="hero-content">
+            <h1>Welcome to GadgetShop</h1>
+            <p>Your one-stop destination for the latest gadgets!</p>
+            <a href="/products" class="btn">Shop Now</a>
+        </div>
+    </header>
+
+    <!-- Offers Section -->
+    <section class="offers">
+        <h2>Exclusive Offers</h2>
+        <div class="offer-box">
+            <p>🔥 Get up to <strong>50% OFF</strong> on selected items!</p>
+            <a href="/products" class="btn">Explore Deals</a>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products">
+        <h2>Trending Products</h2>
+        <div class="product-container">
+            <div class="product">
+                <img src="/images/phone.avif" alt="Smartphone">
+                <h3>Latest Smartphone</h3>
+                <p>$499</p>
+                <a href="/cart" class="btn">Add to Cart</a>
+            </div>
+            <div class="product">
+                <img src="/images/laptops1.avif" alt="Laptop">
+                <h3>High-Performance Laptop</h3>
+                <p>$999</p>
+                <a href="/cart" class="btn">Add to Cart</a>
+            </div>
+            <div class="product">
+                <img src="/images/headphones.avif" alt="Headphones">
+                <h3>Wireless Headphones</h3>
+                <p>$199</p>
+                <a href="/cart" class="btn">Add to Cart</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 GadgetShop. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>
